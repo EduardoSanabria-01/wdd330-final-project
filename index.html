@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Deals Comparator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Game Deals Comparator</h1>
+    <p>Search and compare current PC game deals</p>
+    <form id="search-form" class="search-form">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Search a game (e.g., Witcher, Cyberpunk)..."
+        aria-label="Search a game"
+        required
+      />
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main class="container">
+    <p id="status-message" class="status-message">Search for a game to see deals.</p>
+    <section id="results" class="results-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
