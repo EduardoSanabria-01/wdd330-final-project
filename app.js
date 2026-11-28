@@ -1,4 +1,3 @@
-JavaScript
 const form = document.querySelector('#search-form');
 const input = document.querySelector('#search-input');
 const resultsContainer = document.querySelector('#results');
@@ -9,7 +8,7 @@ async function searchGames(title) {
   resultsContainer.innerHTML = '';
 
   try {
-    const url = `https://www.cheapshark.com/api/1.0/deals?title=${encodeURIComponent(title)}&pageSize=12`;
+    const url = `[https://www.cheapshark.com/api/1.0/deals?title=$](https://www.cheapshark.com/api/1.0/deals?title=$){encodeURIComponent(title)}&pageSize=12`;
     const response = await fetch(url);
     if (!response.ok) throw new Error('Network error');
 
