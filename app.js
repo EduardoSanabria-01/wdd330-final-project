@@ -62,7 +62,7 @@ function saveWishlist() {
   try {
     localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist));
   } catch {
-    // Ignore storage quota errors
+    // Ignorar errores de almacenamiento
   }
   updateWishlistUI();
 }
@@ -119,11 +119,7 @@ function createDealCard(deal) {
   card.innerHTML = `
     <img src="${deal.thumb}" alt="${deal.title}" loading="lazy" />
     <div class="game-card-body">
-      <h2 class="game-title">${deal.title}</h2>
-      <div class="price-row">
-        <span class="game-price">$${parseFloat(deal.salePrice).toFixed(2)}</span>
-        <span class="game-normal">$${parseFloat(deal.normalPrice).toFixed(2)}</span>
-        ${savingsPct > 0 ? `<span class="savings-badge">-${savingsPct}%</span>` : ''}
+      <h2 class="game-title">${deal.title}</h2> <div class="price-row"> <span class="game-price">$${parseFloat(deal.salePrice).toFixed(2)}</span> <span class="game-normal">$${parseFloat(deal.normalPrice).toFixed(2)}</span>${savingsPct > 0 ? `<span class="savings-badge">-${savingsPct}%</span>` : ''}
       </div>
       <div class="card-actions">
         <button type="button" class="wish-btn ${saved ? 'saved' : ''}">
@@ -146,12 +142,7 @@ function renderDeals(deals, title) {
   resultsContainer.innerHTML = '';
 
   if (!deals || !deals.length) {
-    statusMessage.textContent = `No deals found for "${title}".`;
-    return;
-  }
-
-  const sorted = sortDeals(deals, sortSelect.value);
-  statusMessage.textContent = `Showing ${sorted.length} deals for "${title}"`;
+    statusMessage.textContent = `No deals found for "${title}".`; return; }  const sorted = sortDeals(deals, sortSelect.value); statusMessage.textContent = `Showing ${sorted.length} deals for "${title}"`;
 
   sorted.forEach((deal) => {
     resultsContainer.appendChild(createDealCard(deal));
@@ -160,24 +151,9 @@ function renderDeals(deals, title) {
 
 async function searchGames(title) {
   currentQuery = title;
-  statusMessage.textContent = `Searching deals for "${title}"...`;
-  resultsContainer.innerHTML = '';
-
-  try {
-    const url = `https://www.cheapshark.com/api/1.0/deals?title=${encodeURIComponent(title)}&pageSize=12`;
+  statusMessage.textContent = `Searching deals for "${title}"...`; resultsContainer.innerHTML = '';  try { const url = `https://www.cheapshark.com/api/1.0/deals?title=${encodeURIComponent(title)}&pageSize=12`;
     const response = await fetch(url);
-    if (!response.ok) throw new Error('Network error');
-
-    const deals = await response.json();
-    currentDeals = deals;
-    renderDeals(currentDeals, title);
-  } catch {
-    const filtered = FALLBACK_DEALS.filter((d) =>
-      d.title.toLowerCase().includes(title.toLowerCase())
-    );
-    currentDeals = filtered.length ? filtered : FALLBACK_DEALS;
-    renderDeals(currentDeals, title);
-    statusMessage.textContent = `Showing ${currentDeals.length} deals for "${title}" (offline/fallback mode)`;
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);  const deals = await response.json(); currentDeals = deals; renderDeals(currentDeals, title); } catch (error) { console.error(error); const filtered = FALLBACK_DEALS.filter((d) => d.title.toLowerCase().includes(title.toLowerCase()) ); currentDeals = filtered.length ? filtered : FALLBACK_DEALS; renderDeals(currentDeals, title); statusMessage.textContent = `Showing ${currentDeals.length} deals for "${title}" (offline/fallback mode)`;
   }
 }
 
